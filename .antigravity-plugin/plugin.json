@@ -1,0 +1,32 @@
+{
+  "name": "buildpdfs",
+  "displayName": "BuildPDFs",
+  "version": "1.1.0",
+  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
+  "author": {
+    "name": "BuildPDFs",
+    "email": "support@buildpdfs.com",
+    "url": "https://buildpdfs.com"
+  },
+  "homepage": "https://buildpdfs.com/integrations",
+  "repository": "https://github.com/BuildPDFs-HQ/buildpdfs-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "category": "Productivity",
+  "keywords": [
+    "pdf",
+    "documents",
+    "ebook",
+    "worksheet",
+    "proposal",
+    "invoice",
+    "report",
+    "design"
+  ],
+  "mcpServers": "./mcp_config.json",
+  "suggestedPrompts": [
+    "Make a 6-page lead magnet ebook about meal prep for busy parents.",
+    "Turn my notes into a one-page client summary PDF.",
+    "Make a kids' worksheet: adding numbers up to 20, 15 problems."
+  ]
+}

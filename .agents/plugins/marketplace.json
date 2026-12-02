@@ -7,8 +7,8 @@
     {
       "name": "buildpdfs",
       "source": {
-        "source": "url",
-        "url": "https://github.com/BuildPDFs-HQ/buildpdfs-plugin.git"
+        "source": "local",
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
