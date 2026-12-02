@@ -3,7 +3,15 @@
   "mcpServers": {
     "buildpdfs": {
       "type": "streamable-http",
-      "url": "https://buildpdfs.com/api/mcp"
+      "url": "https://buildpdfs.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
     }
   }
 }
