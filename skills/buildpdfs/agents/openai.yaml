@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a designed PDF"
+  short_description: "Turn a prompt, notes or files into a designed, print-ready PDF."
+  default_prompt: "Make a 6-page lead magnet ebook about meal prep for busy parents."

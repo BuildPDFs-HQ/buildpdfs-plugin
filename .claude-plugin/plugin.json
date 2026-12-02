@@ -1,6 +1,8 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "buildpdfs",
-  "version": "1.0.0",
+  "displayName": "BuildPDFs",
+  "version": "1.1.0",
   "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
   "author": {
     "name": "BuildPDFs",
@@ -20,5 +22,9 @@
     "report",
     "design"
   ],
-  "privacyPolicyUrl": "https://buildpdfs.com/privacy"
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://buildpdfs.com/integrations",
+  "supportUrl": "https://buildpdfs.com/support",
+  "privacyPolicyUrl": "https://buildpdfs.com/privacy",
+  "termsOfServiceUrl": "https://buildpdfs.com/terms"
 }

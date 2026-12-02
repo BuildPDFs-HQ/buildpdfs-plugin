@@ -1,7 +1,7 @@
 {
   "name": "buildpdfs",
   "displayName": "BuildPDFs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Make designed, print-ready multi-page PDFs from Cursor: reports, proposals, ebooks, guides and invoices, written and laid out by BuildPDFs from a prompt, your notes or repo files.",
   "author": {
     "name": "BuildPDFs",

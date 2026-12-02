@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "buildpdfs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
   "author": {
     "name": "BuildPDFs",
@@ -103,13 +103,12 @@
             }
           ]
         },
-        "demo_recording_url": "https://REPLACE-WITH-VIDEO-URL",
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
         "countries": [],
-        "release_notes": "First release: create, edit and list designed PDF documents, browse templates, and get fresh PDF links."
+        "release_notes": "Same tools. Install files for more apps, a release ZIP built by GitHub, and clearer setup steps."
       }
     }
   }

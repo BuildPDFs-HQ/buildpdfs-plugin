@@ -2,7 +2,7 @@ name: Check
 on:
   pull_request:
   push:
-    branches: [main, release]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -11,4 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: bun scripts/check.ts
+        with:
+          bun-version: 1.3.14
+      - name: Check the plugin files
+        run: bun scripts/check.ts
+      - name: Install the Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code@2.1.333
+      # `.` checks the marketplace and the plugin folder. The second run checks the plugin manifest itself.
+      - name: claude plugin validate
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate .claude-plugin/plugin.json --strict

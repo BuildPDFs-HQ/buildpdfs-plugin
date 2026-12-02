@@ -1,0 +1,20 @@
+# Changelog
+
+One line for each change. Copy the top entry, in plain words, to `publication.release_notes` in `plugin.json`.
+
+## 1.1.0
+
+- `main` is the released version. The `release` branch is gone.
+- New Antigravity files: `.antigravity-plugin/plugin.json` and `mcp_config.json`.
+- Gemini CLI reads the server from `httpUrl` and signs in with OAuth.
+- Codex installs from the checkout you added (`local` source), not from a second clone.
+- Claude manifest: display name, icon, and links to docs, support and terms.
+- The marketplace files have no version. The plugin manifests hold it.
+- The skill has a license, a version and a Codex card (`agents/openai.yaml`). It now names `list_documents`.
+- Removed the placeholder demo video URL from the ChatGPT listing.
+- CI runs `claude plugin validate` and more checks. A tag builds the ChatGPT ZIP and the skill file.
+- New README install links, `RELEASING.md`, `SECURITY.md`, `CONTRIBUTING.md` and `CODEOWNERS`.
+
+## 1.0.0
+
+- First release: create, edit and list designed PDF documents, browse templates, and get fresh PDF links.

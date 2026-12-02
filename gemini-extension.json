@@ -1,11 +1,13 @@
 {
   "name": "buildpdfs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
   "mcpServers": {
     "buildpdfs": {
-      "type": "http",
-      "url": "https://buildpdfs.com/api/mcp",
+      "httpUrl": "https://buildpdfs.com/api/mcp",
+      "oauth": {
+        "enabled": true
+      },
       "description": "BuildPDFs: create, edit and export designed PDF documents."
     }
   },

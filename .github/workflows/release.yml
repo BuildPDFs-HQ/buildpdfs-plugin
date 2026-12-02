@@ -1,0 +1,45 @@
+# Runs when you push a vX.Y.Z tag. It checks the files, then attaches the ChatGPT ZIP and the skill file
+# to a GitHub Release. It uses only the built-in GITHUB_TOKEN.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: Check the plugin files
+        run: bun scripts/check.ts
+      - name: Install the Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code@2.1.333
+      - name: claude plugin validate
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate .claude-plugin/plugin.json --strict
+      - name: Check that the tag is the version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(jq -r .version plugin.json)"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG is not v$VERSION (the version in plugin.json)"
+            exit 1
+          fi
+      - name: Build the ZIP and the skill file
+        run: sh scripts/build.sh
+      - name: Make the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk -v v="## ${TAG#v}" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > dist/notes.md
+          gh release create "$TAG" dist/buildpdfs-openai.zip dist/buildpdfs.skill \
+            --title "$TAG" --notes-file dist/notes.md --verify-tag
