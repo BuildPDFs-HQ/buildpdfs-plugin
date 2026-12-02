@@ -8,7 +8,7 @@
       "name": "buildpdfs",
       "source": {
         "source": "url",
-        "url": "https://github.com/Hunchbite/buildpdfs-plugin.git"
+        "url": "https://github.com/BuildPDFs-HQ/buildpdfs-plugin.git"
       },
       "policy": {
         "installation": "AVAILABLE",

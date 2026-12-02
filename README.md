@@ -17,11 +17,11 @@ Connected apps need a paid BuildPDFs plan. The web app at buildpdfs.com works on
 
 | App | How |
 |---|---|
-| Claude Code | `claude plugin marketplace add Hunchbite/buildpdfs-plugin`, then `claude plugin install buildpdfs@buildpdfs` |
-| Codex | `codex plugin marketplace add Hunchbite/buildpdfs-plugin`, then `codex plugin add buildpdfs` |
+| Claude Code | `claude plugin marketplace add BuildPDFs-HQ/buildpdfs-plugin`, then `claude plugin install buildpdfs@buildpdfs` |
+| Codex | `codex plugin marketplace add BuildPDFs-HQ/buildpdfs-plugin`, then `codex plugin add buildpdfs` |
 | Cursor | Cursor Marketplace, or [one click](https://buildpdfs.com/integrations/cursor) |
-| Kiro | Powers panel → Add Custom Power → Import power from a repository URL → `https://github.com/Hunchbite/buildpdfs-plugin` |
-| Gemini CLI | `gemini extensions install https://github.com/Hunchbite/buildpdfs-plugin` |
+| Kiro | Powers panel → Add Custom Power → Import power from a repository URL → `https://github.com/BuildPDFs-HQ/buildpdfs-plugin` |
+| Gemini CLI | `gemini extensions install https://github.com/BuildPDFs-HQ/buildpdfs-plugin` |
 | Claude, ChatGPT and others | [buildpdfs.com/integrations](https://buildpdfs.com/integrations) |
 
 The first tool call opens a browser. Sign in to BuildPDFs (email code or Google) and click Allow. There is no API
@@ -54,10 +54,12 @@ Documents stay in your BuildPDFs account until you delete them. Disconnect an ap
 | `gemini-extension.json`, `GEMINI.md`, `commands/pdf.toml` | Gemini CLI |
 | `skills/buildpdfs/SKILL.md` | When to use BuildPDFs and the create → wait → links flow |
 | `assets/` | Logo and icon |
+| `AGENTS.md`, `scripts/check.ts`, `.github/workflows/check.yml` | Rules for editors and the check that runs on every push (versions match, no keys, no selling words) |
 
 ## Release
 
-Raise `version` in every manifest in the same commit. To build the ZIP for the OpenAI plugin portal:
+Edit on `main`. Raise `version` in every manifest in the same commit, run `bun scripts/check.ts`, then
+`git push origin main:release` and push a `vX.Y.Z` tag. Directories read `release` and the tags, not `main`. To build the ZIP for the OpenAI plugin portal:
 
 ```bash
 zip -r buildpdfs-openai.zip plugin.json mcp.json skills assets -x '*.DS_Store'
