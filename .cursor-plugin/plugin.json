@@ -1,0 +1,25 @@
+{
+  "name": "buildpdfs",
+  "displayName": "BuildPDFs",
+  "version": "1.0.0",
+  "description": "Make designed, print-ready multi-page PDFs from Cursor: reports, proposals, ebooks, guides and invoices, written and laid out by BuildPDFs from a prompt, your notes or repo files.",
+  "author": {
+    "name": "BuildPDFs",
+    "email": "support@buildpdfs.com"
+  },
+  "homepage": "https://buildpdfs.com/integrations/cursor",
+  "repository": "https://github.com/Hunchbite/buildpdfs-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "documents",
+    "ebook",
+    "worksheet",
+    "proposal",
+    "invoice",
+    "report",
+    "design"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "buildpdfs",
+  "version": "1.0.0",
+  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
+  "author": {
+    "name": "BuildPDFs",
+    "email": "support@buildpdfs.com",
+    "url": "https://buildpdfs.com"
+  },
+  "homepage": "https://buildpdfs.com/integrations",
+  "repository": "https://github.com/Hunchbite/buildpdfs-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "documents",
+    "ebook",
+    "worksheet",
+    "proposal",
+    "invoice",
+    "report",
+    "design"
+  ],
+  "privacyPolicyUrl": "https://buildpdfs.com/privacy"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "buildpdfs",
+  "interface": {
+    "displayName": "BuildPDFs"
+  },
+  "plugins": [
+    {
+      "name": "buildpdfs",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Hunchbite/buildpdfs-plugin.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

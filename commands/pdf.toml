@@ -1,0 +1,8 @@
+description = "Make a designed PDF with BuildPDFs. Example: /pdf a 10-page ebook about meal prep for busy parents"
+prompt = """
+Use the BuildPDFs MCP server to make this document: {{args}}
+
+If the request names files in this workspace, read them and pass their text in the `content` field as Markdown.
+Call create_document, then get_document about every 30 seconds while the status is "running".
+When it succeeds, give me the PDF link and the editor link.
+"""

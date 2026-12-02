@@ -1,0 +1,13 @@
+{
+  "name": "buildpdfs",
+  "version": "1.0.0",
+  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
+  "mcpServers": {
+    "buildpdfs": {
+      "type": "http",
+      "url": "https://buildpdfs.com/api/mcp",
+      "description": "BuildPDFs: create, edit and export designed PDF documents."
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

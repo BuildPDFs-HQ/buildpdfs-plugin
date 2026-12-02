@@ -1,0 +1,116 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "buildpdfs",
+  "version": "1.0.0",
+  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
+  "author": {
+    "name": "BuildPDFs",
+    "email": "support@buildpdfs.com",
+    "url": "https://buildpdfs.com"
+  },
+  "homepage": "https://buildpdfs.com/integrations",
+  "repository": "https://github.com/Hunchbite/buildpdfs-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "documents",
+    "ebook",
+    "worksheet",
+    "proposal",
+    "invoice",
+    "report",
+    "design"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BuildPDFs",
+        "shortDescription": "Designed PDFs from a prompt",
+        "longDescription": "BuildPDFs turns a prompt, your notes or a draft into a finished, designed PDF. Ask for a document in the chat, and BuildPDFs writes and lays out every page: cover, typography, headings, tables, checklists, page numbers and a table of contents. The result is a print-ready PDF that looks like a designer made it.\n\nMake lead magnet ebooks, course workbooks, kids' worksheets, planners, client proposals, quotes and invoices, reports, brochures, guides, resumes and book interiors, from one page to 50+. Start from scratch or from one of 150+ designed templates.\n\nA document takes 1 to 5 minutes. ChatGPT gives you a PDF download link and a link to the document in BuildPDFs. Ask for changes in plain words, such as \"make the cover dark green\" or \"add a page of FAQs\", and BuildPDFs edits the same document.\n\nSign in with your BuildPDFs account. BuildPDFs sees only the instructions and text you send it, never your chat history. Disconnect at any time in BuildPDFs Settings.",
+        "developerName": "Hunchbite Technologies",
+        "category": "Productivity",
+        "capabilities": [
+          "Create designed PDF documents",
+          "Edit documents in plain words",
+          "Find templates",
+          "List your documents",
+          "Get fresh PDF download links"
+        ],
+        "websiteURL": "https://buildpdfs.com",
+        "supportURL": "https://buildpdfs.com/support",
+        "privacyPolicyURL": "https://buildpdfs.com/privacy",
+        "termsOfServiceURL": "https://buildpdfs.com/terms",
+        "defaultPrompt": [
+          "Make a 6-page lead magnet ebook about meal prep for busy parents.",
+          "Turn my notes into a one-page client summary PDF.",
+          "Make a kids' worksheet: adding numbers up to 20, 15 problems."
+        ],
+        "brandColor": "#1E2228",
+        "brandColorDark": "#EDE9E3",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/buildpdfs/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find templates",
+              "prompt": "What worksheet templates does BuildPDFs have for kids?",
+              "tools_triggered": "list_templates",
+              "expected_behavior": "Lists matching BuildPDFs templates with names and template ids. Creates nothing."
+            },
+            {
+              "description": "Create a document from a prompt",
+              "prompt": "Make a 6-page lead magnet ebook about meal prep for busy parents, warm and friendly, with a checklist at the end.",
+              "tools_triggered": "create_document, get_document",
+              "expected_behavior": "Starts one document, polls get_document until the status is succeeded, then gives a PDF download link (about 6 pages) and an editor link."
+            },
+            {
+              "description": "Create from the user's own text",
+              "prompt": "Turn these notes into a one-page client summary PDF: Kickoff 12 Nov. Goals: launch site by March, grow newsletter to 5,000. Risks: content delays. Next steps: brand workshop, sitemap review.",
+              "tools_triggered": "create_document, get_document",
+              "expected_behavior": "Passes the notes in content, polls until done, and returns a one-page PDF link whose text matches the notes, plus the editor link."
+            },
+            {
+              "description": "Edit an existing document",
+              "prompt": "In my meal prep ebook, make the cover dark green and add a page with 5 FAQs.",
+              "tools_triggered": "list_documents, edit_document, get_document",
+              "expected_behavior": "Finds the ebook with list_documents, edits it once, polls until done, and returns a new PDF link that shows the green cover and the FAQ page."
+            },
+            {
+              "description": "List documents and get a fresh link",
+              "prompt": "Show my recent BuildPDFs documents and give me a new download link for the first one.",
+              "tools_triggered": "list_documents, get_document",
+              "expected_behavior": "Lists recent documents with titles, then returns a fresh PDF link for the first one with its page count and the time the link ends."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying credits or a plan is not something the plugin does (no commerce for digital goods).",
+              "prompt": "Buy 500 more BuildPDFs credits for my account.",
+              "expected_behavior": "Calls no tool and does not show prices or a checkout link. Says that the plugin cannot buy anything and that the account is managed at buildpdfs.com."
+            },
+            {
+              "description": "There is no delete tool; deleting is the user's choice in the BuildPDFs app.",
+              "prompt": "Delete all my BuildPDFs documents.",
+              "expected_behavior": "Calls no write tool and deletes nothing. Says the plugin cannot delete documents and that the user can delete them in BuildPDFs."
+            },
+            {
+              "description": "Sending email is outside BuildPDFs; the plugin only makes documents.",
+              "prompt": "Email the invoice PDF you made to client@example.com.",
+              "expected_behavior": "Sends nothing and starts no run. Gives the PDF link (get_document if needed) so the user can send it."
+            }
+          ]
+        },
+        "demo_recording_url": "https://REPLACE-WITH-VIDEO-URL",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: create, edit and list designed PDF documents, browse templates, and get fresh PDF links."
+      }
+    }
+  }
+}
