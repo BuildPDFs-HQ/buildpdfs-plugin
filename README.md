@@ -13,7 +13,7 @@ Make lead magnet ebooks, course workbooks, kids' worksheets, planners, proposals
 brochures, guides, resumes and book interiors, from one page to 50+. Start from scratch or from one of 150+ designed
 templates.
 
-Connected apps need a paid BuildPDFs plan. The web app at buildpdfs.com works on every plan.
+Works with any BuildPDFs account, including Free. Each document uses your BuildPDFs credits, the same as in the web app.
 
 ## Install
 
