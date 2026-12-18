@@ -72,6 +72,8 @@ This plugin has no code. It holds manifests, one skill and one context file:
   `list_templates`.
 - **What goes to BuildPDFs**: the prompt, the source text and the file links that the assistant passes to a tool.
   BuildPDFs never receives your chat history.
+- **Who writes the document**: BuildPDFs uses its own AI agent to write and lay out your document. That agent runs
+  on OpenAI models through Vercel AI Gateway, so the prompt, the source text and the file links go to that model too.
 - **What comes back**: document ids, titles, status, page counts, a PDF link (valid 1 hour) and an editor link.
 
 Documents stay in your BuildPDFs account until you delete them. Disconnect an app at any time in BuildPDFs Settings

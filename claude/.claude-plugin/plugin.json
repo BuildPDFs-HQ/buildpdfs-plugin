@@ -3,7 +3,7 @@
   "name": "buildpdfs",
   "displayName": "BuildPDFs",
   "version": "1.1.1",
-  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
+  "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more. BuildPDFs' own AI agent, on OpenAI models through Vercel AI Gateway, writes and lays out the pages.",
   "author": {
     "name": "BuildPDFs",
     "email": "support@buildpdfs.com",
