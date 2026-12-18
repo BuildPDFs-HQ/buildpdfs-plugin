@@ -11,8 +11,8 @@ metadata:
 # Make a designed PDF with BuildPDFs
 
 BuildPDFs writes the content and lays out every page: cover, typography, headings, tables, checklists, page numbers
-and a table of contents. Do not build the PDF yourself with HTML, LaTeX or a PDF library when this server is
-connected.
+and a table of contents. Use it when the user wants a designed document as a PDF; the document stays editable in
+BuildPDFs. If the user asks for the file to be made another way, do it their way.
 
 ## Steps
 
