@@ -189,6 +189,13 @@ for (const [copy, source] of Object.entries(CLAUDE_COPIES)) {
     fail(`${copy}: differs from ${source}; run sh scripts/claude.sh`);
   }
 }
+// The directory refuses plugin text with commands or the names of settings files (its policy check matches words).
+// Install steps and file names belong in the root README, not in claude/.
+const CLAUDE_TEXT_BANNED = /```|\.mcp\.json|\bclaude plugin\b|\b(npm|npx|bunx?|pnpm|yarn|pip|curl|wget|brew)\b|\$[A-Z_{]|scripts\/|CLAUDE\.md|SessionStart|--[a-z]/;
+for (const path of ["claude/README.md", "claude/skills/buildpdfs/SKILL.md"]) {
+  const found = (await text(path)).match(CLAUDE_TEXT_BANNED);
+  if (found) fail(`${path}: ${JSON.stringify(found[0])} looks like a command or a settings file name; the claude.ai directory refuses it`);
+}
 for (const p of json[".claude-plugin/marketplace.json"]?.plugins ?? []) {
   if (p.source !== "./claude") fail(`.claude-plugin/marketplace.json: plugin "${p.name}" source must be "./claude"`);
 }

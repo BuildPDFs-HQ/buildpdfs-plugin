@@ -4,6 +4,7 @@ One line for each change. Copy the top entry, in plain words, to `publication.re
 
 ## Unreleased
 
+- Claude plugin: `claude/README.md` has no install commands or file names (the directory policy refuses them). The check keeps it so.
 - Claude plugin: the skill no longer tells the assistant not to use other tools. It says when to use BuildPDFs, and to do it the user's way when they ask.
 - Claude plugin: `claude/README.md` names the companies of the models that the BuildPDFs agent runs on.
 - The Claude plugin moved to `claude/`: the claude.ai directory takes a folder with Claude files only. The marketplace installs `./claude`. `scripts/claude.sh` copies the shared files in, and the check fails when a copy differs.
