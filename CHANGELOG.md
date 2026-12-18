@@ -2,6 +2,10 @@
 
 One line for each change. Copy the top entry, in plain words, to `publication.release_notes` in `plugin.json`.
 
+## 1.1.1
+
+- ChatGPT: `mcp.json` names the OAuth `authorizationUrl` and `tokenUrl`. The OpenAI upload check requires both, even with CIMD.
+
 ## 1.1.0
 
 - `main` is the released version. The `release` branch is gone.

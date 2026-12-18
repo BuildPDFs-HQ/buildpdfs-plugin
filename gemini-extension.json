@@ -1,6 +1,6 @@
 {
   "name": "buildpdfs",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
   "mcpServers": {
     "buildpdfs": {

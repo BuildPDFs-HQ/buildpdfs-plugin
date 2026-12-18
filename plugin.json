@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "buildpdfs",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
   "author": {
     "name": "BuildPDFs",
@@ -108,7 +108,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Same tools. Install files for more apps, a release ZIP built by GitHub, and clearer setup steps."
+        "release_notes": "Same tools. The ChatGPT sign-in settings now name the BuildPDFs sign-in and token addresses."
       }
     }
   }
