@@ -1,0 +1,21 @@
+# BuildPDFs plugin for Claude
+
+Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports,
+invoices and more.
+
+- `.mcp.json`: the BuildPDFs MCP server, `https://buildpdfs.com/api/mcp`. You sign in with your BuildPDFs account
+  (OAuth) the first time a tool runs.
+- `skills/buildpdfs/`: when to use BuildPDFs, and the create → wait → links flow.
+
+Install in Claude Code:
+
+```bash
+claude plugin marketplace add BuildPDFs-HQ/buildpdfs-plugin
+claude plugin install buildpdfs@buildpdfs
+```
+
+Each document uses your BuildPDFs credits, the same as in the web app. Docs: <https://buildpdfs.com/integrations>.
+Support: <https://buildpdfs.com/support>.
+
+`scripts/claude.sh` copies the skill, the icon, `.mcp.json` and the license here from the repo root. Edit the
+root files, then run it.

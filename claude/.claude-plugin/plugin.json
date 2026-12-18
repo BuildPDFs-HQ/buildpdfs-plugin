@@ -22,7 +22,7 @@
     "report",
     "design"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://buildpdfs.com/integrations",
   "supportUrl": "https://buildpdfs.com/support",
   "privacyPolicyUrl": "https://buildpdfs.com/privacy",

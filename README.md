@@ -83,8 +83,9 @@ Documents stay in your BuildPDFs account until you delete them. Disconnect an ap
 | Path | For |
 |---|---|
 | `plugin.json`, `mcp.json` | Agent Plugins format: ChatGPT and Codex (`extensions.com.openai`), Kiro Powers |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude, Claude Code, Cowork |
-| `.cursor-plugin/plugin.json` | Cursor (uses `.mcp.json`) |
+| `claude/` | The Claude plugin (Claude, Claude Code, Cowork, the claude.ai directory). `scripts/claude.sh` copies the skill, icon, `.mcp.json` and license into it |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace: installs `claude/` |
+| `.cursor-plugin/plugin.json`, `.mcp.json` | Cursor |
 | `.agents/plugins/marketplace.json` | Codex repo marketplace |
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity |
 | `gemini-extension.json`, `GEMINI.md`, `commands/pdf.toml` | Gemini CLI |
