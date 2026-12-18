@@ -4,7 +4,7 @@ description: Make a designed, print-ready PDF with the BuildPDFs MCP server. Use
 license: MIT
 metadata:
   author: BuildPDFs
-  version: "1.1.0"
+  version: "1.1.1"
   repository: https://github.com/BuildPDFs-HQ/buildpdfs-plugin
 ---
 
