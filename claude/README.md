@@ -7,19 +7,8 @@ BuildPDFs uses its own AI agent to write and lay out your document. The agent ru
 Anthropic through Vercel AI Gateway: Auto by default, or the model that Claude asks for when you name one. Your
 prompt, and the text and file links that Claude sends, go to BuildPDFs and to that model.
 
-- `.mcp.json`: the BuildPDFs MCP server, `https://buildpdfs.com/api/mcp`. You sign in with your BuildPDFs account
-  (OAuth) the first time a tool runs.
-- `skills/buildpdfs/`: when to use BuildPDFs, and the create → wait → links flow.
-
-Install in Claude Code:
-
-```bash
-claude plugin marketplace add BuildPDFs-HQ/buildpdfs-plugin
-claude plugin install buildpdfs@buildpdfs
-```
+The plugin connects Claude to the BuildPDFs server and adds one skill: when to use BuildPDFs, and how to make a
+document, wait for it and share the links. You sign in with your BuildPDFs account the first time Claude uses it.
 
 Each document uses your BuildPDFs credits, the same as in the web app. Docs: <https://buildpdfs.com/integrations>.
 Support: <https://buildpdfs.com/support>.
-
-`scripts/claude.sh` copies the skill, the icon, `.mcp.json` and the license here from the repo root. Edit the
-root files, then run it.
