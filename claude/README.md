@@ -3,8 +3,9 @@
 Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports,
 invoices and more.
 
-BuildPDFs uses its own AI agent to write and lay out your document. That agent runs on OpenAI models through Vercel
-AI Gateway. Your prompt, and the text and file links the assistant sends, go to BuildPDFs and to that model.
+BuildPDFs uses its own AI agent to write and lay out your document. The agent runs on models from OpenAI, Google and
+Anthropic through Vercel AI Gateway. Your prompt, and the text and file links that Claude sends, go to BuildPDFs and
+to that model.
 
 - `.mcp.json`: the BuildPDFs MCP server, `https://buildpdfs.com/api/mcp`. You sign in with your BuildPDFs account
   (OAuth) the first time a tool runs.
