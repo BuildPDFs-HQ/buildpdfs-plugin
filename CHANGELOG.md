@@ -2,6 +2,10 @@
 
 One line for each change. Copy the top entry, in plain words, to `publication.release_notes` in `plugin.json`.
 
+## Unreleased
+
+- The Claude plugin moved to `claude/`: the claude.ai directory takes a folder with Claude files only. The marketplace installs `./claude`. `scripts/claude.sh` copies the shared files in, and the check fails when a copy differs.
+
 ## 1.1.1
 
 - ChatGPT: `mcp.json` names the OAuth `authorizationUrl` and `tokenUrl`. The OpenAI upload check requires both, even with CIMD.

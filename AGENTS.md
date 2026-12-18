@@ -22,10 +22,12 @@ BuildPDFs. There is no key to copy.
    `list_documents`, `list_templates`, and the fields `prompt`, `content`, `attachment_urls`, `template_id`,
    `document_id`. Directory reviews tested these names. Do not rename them here. If the server adds a tool or a
    field, update `skills/buildpdfs/SKILL.md` and `GEMINI.md`.
-2. A version change goes in every manifest at once: `plugin.json`, `.claude-plugin/plugin.json`,
+2. A version change goes in every manifest at once: `plugin.json`, `claude/.claude-plugin/plugin.json`,
    `.cursor-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `gemini-extension.json` and
    `metadata.version` in `skills/buildpdfs/SKILL.md`. The marketplace files have no version.
    `bun scripts/check.ts` fails if they differ.
+   `claude/` is the Claude plugin folder. Do not edit its copies of the skill, icon, `.mcp.json` or license: edit
+   the root files, then run `sh scripts/claude.sh`. The check fails when a copy differs.
 3. `main` is the released version. The install commands read it. Make every edit in a pull request, and merge
    only when `main` is ready to ship. To release, raise the version in the pull request, merge, then push a
    `vX.Y.Z` tag. See `RELEASING.md`.

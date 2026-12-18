@@ -9,7 +9,7 @@ const SKILL = "skills/buildpdfs/SKILL.md";
 const TOOLS = ["create_document", "edit_document", "get_document", "list_documents", "list_templates"];
 const VERSIONED = [
   "plugin.json",
-  ".claude-plugin/plugin.json",
+  "claude/.claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
   ".antigravity-plugin/plugin.json",
   "gemini-extension.json",
@@ -35,7 +35,7 @@ for (const path of files.filter((f) => f.endsWith(".json"))) {
     fail(`${path}: ${(e as Error).message}`);
   }
 }
-for (const path of [...VERSIONED, ...MARKETPLACES, "mcp.json", ".mcp.json", "mcp_config.json"]) {
+for (const path of [...VERSIONED, ...MARKETPLACES, "mcp.json", ".mcp.json", "claude/.mcp.json", "mcp_config.json"]) {
   if (!json[path]) fail(`${path}: missing or does not parse`);
 }
 
@@ -60,6 +60,7 @@ for (const path of MARKETPLACES) {
 // 3. One MCP server, at the same URL, in every MCP file. Sign-in is OAuth: no headers, keys or commands.
 const mcpFiles = [
   { path: ".mcp.json", field: "url", type: "http" },
+  { path: "claude/.mcp.json", field: "url", type: "http" },
   { path: "mcp.json", field: "url", type: "streamable-http" },
   { path: "gemini-extension.json", field: "httpUrl" },
   { path: "mcp_config.json", field: "serverUrl" },
@@ -147,8 +148,8 @@ for (const line of git("ls-files", "-s").split("\n")) {
 for (const path of ["package.json", "package-lock.json", "bun.lock", "CLAUDE.md"]) {
   if (files.includes(path)) fail(`${path} at the root is not allowed (apps install a root package.json; strict validate warns on CLAUDE.md)`);
 }
-const claude = json[".claude-plugin/plugin.json"] ?? {};
-for (const key of ["hooks", "userConfig", "mcpServers"]) if (key in claude) fail(`.claude-plugin/plugin.json: "${key}" is not allowed`);
+const claude = json["claude/.claude-plugin/plugin.json"] ?? {};
+for (const key of ["hooks", "userConfig", "mcpServers"]) if (key in claude) fail(`claude/.claude-plugin/plugin.json: "${key}" is not allowed`);
 const secret = /client[_-]?secret|test_credentials|reviewer_instructions|\bsk-[A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9._-]{16,}/i;
 const textFiles = files.filter((f) => !/\.(png|jpe?g|gif|webp|ico)$/i.test(f));
 for (const path of textFiles.filter((f) => !f.startsWith("scripts/"))) {
@@ -162,7 +163,7 @@ for (const path of textFiles.filter((f) => !f.startsWith("scripts/"))) {
 const assets: [string, string][] = [
   ["plugin.json", ui.composerIcon],
   ["plugin.json", ui.logo],
-  [".claude-plugin/plugin.json", claude.icon],
+  ["claude/.claude-plugin/plugin.json", typeof claude.icon === "string" ? `claude/${claude.icon.replace(/^\.\//, "")}` : claude.icon],
   [".cursor-plugin/plugin.json", json[".cursor-plugin/plugin.json"]?.logo],
   [".antigravity-plugin/plugin.json", json[".antigravity-plugin/plugin.json"]?.logo],
 ];
@@ -170,7 +171,29 @@ for (const [path, asset] of assets) {
   if (typeof asset !== "string" || !files.includes(asset.replace(/^\.\//, ""))) fail(`${path}: icon or logo ${JSON.stringify(asset)} is not in the repo`);
 }
 
-// 8. Optional: every listing URL answers 200.
+// 8. claude/ is the plugin folder that the claude.ai directory takes. It may hold only these files, and the
+// copies must equal their sources (scripts/claude.sh makes them). The marketplace installs this folder.
+const CLAUDE_COPIES: Record<string, string> = {
+  "claude/skills/buildpdfs/SKILL.md": SKILL,
+  "claude/.claude-plugin/icon.png": "assets/icon.png",
+  "claude/.mcp.json": ".mcp.json",
+  "claude/LICENSE": "LICENSE",
+};
+const CLAUDE_FILES = [...Object.keys(CLAUDE_COPIES), "claude/.claude-plugin/plugin.json", "claude/README.md"];
+for (const path of files.filter((f) => f.startsWith("claude/"))) {
+  if (!CLAUDE_FILES.includes(path)) fail(`${path}: not allowed in claude/ (the directory takes only Claude plugin files)`);
+}
+for (const [copy, source] of Object.entries(CLAUDE_COPIES)) {
+  const [a, b] = [Bun.file(copy), Bun.file(source)];
+  if (!(await a.exists()) || !Buffer.from(await a.arrayBuffer()).equals(Buffer.from(await b.arrayBuffer()))) {
+    fail(`${copy}: differs from ${source}; run sh scripts/claude.sh`);
+  }
+}
+for (const p of json[".claude-plugin/marketplace.json"]?.plugins ?? []) {
+  if (p.source !== "./claude") fail(`.claude-plugin/marketplace.json: plugin "${p.name}" source must be "./claude"`);
+}
+
+// 9. Optional: every listing URL answers 200.
 if (process.argv.includes("--urls")) {
   const urls = new Set<string>([MCP_URL.replace(/\/api\/mcp$/, "")]);
   for (const key of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) urls.add(ui[key]);

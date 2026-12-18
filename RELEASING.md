@@ -20,12 +20,14 @@ reaches people who installed from this repo. All edits go through a pull request
 ## Steps
 
 1. Open a pull request. In it, raise `version` in every manifest and in the skill:
-   `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.antigravity-plugin/plugin.json`,
+   `plugin.json`, `claude/.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.antigravity-plugin/plugin.json`,
    `gemini-extension.json` and `metadata.version` in `skills/buildpdfs/SKILL.md`.
    The marketplace files have no version.
 2. Add the changes to `CHANGELOG.md` under the new version. Copy them, in plain words, to
    `extensions.com.openai.publication.release_notes` in `plugin.json`.
-3. Run `bun scripts/check.ts` and `claude plugin validate . --strict`. CI runs both on the pull request.
+3. Run `sh scripts/claude.sh` (it copies the skill and the other shared files into `claude/`), then
+   `bun scripts/check.ts`, `claude plugin validate . --strict` and `claude plugin validate claude --strict`.
+   CI runs the checks on the pull request.
 4. Merge the pull request.
 5. Tag the merge commit and push the tag:
 

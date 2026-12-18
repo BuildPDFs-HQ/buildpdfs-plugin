@@ -23,7 +23,7 @@ jobs:
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
         run: |
           claude plugin validate . --strict
-          claude plugin validate .claude-plugin/plugin.json --strict
+          claude plugin validate claude --strict
       - name: Check that the tag is the version
         env:
           TAG: ${{ github.ref_name }}

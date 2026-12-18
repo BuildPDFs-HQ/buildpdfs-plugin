@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "buildpdfs": {
+      "type": "http",
+      "url": "https://buildpdfs.com/api/mcp"
+    }
+  }
+}

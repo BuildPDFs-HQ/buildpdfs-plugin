@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "buildpdfs",
-      "source": "./",
+      "source": "./claude",
       "description": "Make designed, print-ready multi-page PDFs from a prompt or your notes: ebooks, workbooks, proposals, reports, invoices and more.",
       "author": {
         "name": "BuildPDFs",
