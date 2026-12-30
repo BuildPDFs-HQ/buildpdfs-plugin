@@ -4,6 +4,10 @@ One line for each change. Copy the top entry, in plain words, to `publication.re
 
 ## Unreleased
 
+## 1.2.1
+
+- ChatGPT listing: the category is Creativity, the closest match for a tool that designs documents. The OpenAI check asked for a closer category than Productivity.
+
 ## 1.2.0
 
 - ChatGPT listing: says that documents use credits from the BuildPDFs account, and that some accounts can choose the AI model.
