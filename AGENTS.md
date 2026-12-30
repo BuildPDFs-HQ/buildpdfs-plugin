@@ -20,7 +20,7 @@ BuildPDFs. There is no key to copy.
 
 1. Tool names and fields are a public contract: `create_document`, `edit_document`, `get_document`,
    `list_documents`, `list_templates`, and the fields `prompt`, `content`, `attachment_urls`, `template_id`,
-   `document_id`. Directory reviews tested these names. Do not rename them here. If the server adds a tool or a
+   `document_id`, `model`. Directory reviews tested these names. Do not rename them here. If the server adds a tool or a
    field, update `skills/buildpdfs/SKILL.md` and `GEMINI.md`.
 2. A version change goes in every manifest at once: `plugin.json`, `claude/.claude-plugin/plugin.json`,
    `.cursor-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `gemini-extension.json` and
