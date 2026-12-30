@@ -4,6 +4,10 @@ One line for each change. Copy the top entry, in plain words, to `publication.re
 
 ## Unreleased
 
+## 1.2.0
+
+- ChatGPT listing: says that documents use credits from the BuildPDFs account, and that some accounts can choose the AI model.
+- Skill and `GEMINI.md`: how to use the `model` field, and that each run uses credits. `GEMINI.md` no longer forbids other tools.
 - Claude plugin: `claude/README.md` has no install commands or file names (the directory policy refuses them). The check keeps it so.
 - Claude plugin: the skill no longer tells the assistant not to use other tools. It says when to use BuildPDFs, and to do it the user's way when they ask.
 - Claude plugin: `claude/README.md` names the companies of the models that the BuildPDFs agent runs on.
